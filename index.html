@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teorema de Árboles — Linux Genealogy</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="vendor/d3.v7.min.js"></script>
+</head>
+<body>
+  <header class="header">
+    <h1>Teorema de Árboles</h1>
+    <p class="subtitle">Genealogía Linux — Matemática Discreta (Grafos)</p>
+  </header>
+
+  <main class="layout">
+    <section class="tree-panel">
+      <div id="tree-container">
+        <svg id="tree-svg"></svg>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <section class="card theorem-card">
+        <h2>Teorema del Árbol</h2>
+        <p class="theorem-text">
+          Un árbol con <strong>n</strong> vértices tiene exactamente <strong>n − 1</strong> aristas.
+        </p>
+        <div class="theorem-result">
+          <span id="theorem-badge" class="badge">—</span>
+          <span id="theorem-detail"></span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Estadísticas</h2>
+        <dl class="stats-grid">
+          <dt>Nodos (n)</dt>
+          <dd id="stat-nodes">—</dd>
+          <dt>Aristas (e)</dt>
+          <dd id="stat-edges">—</dd>
+          <dt>Altura</dt>
+          <dd id="stat-height">—</dd>
+          <dt>Hojas</dt>
+          <dd id="stat-leaves">—</dd>
+        </dl>
+      </section>
+
+      <section class="card">
+        <h2>Recorridos</h2>
+        <div class="btn-group">
+          <button id="btn-preorder" type="button">Preorden</button>
+          <button id="btn-bfs" type="button">BFS</button>
+          <button id="btn-reset" type="button" class="btn-secondary">Reiniciar</button>
+        </div>
+        <ol id="traversal-list" class="traversal-list"></ol>
+      </section>
+
+      <section class="card">
+        <h2>Editar árbol</h2>
+        <p class="form-hint">Selecciona un nodo en el diagrama.</p>
+
+        <fieldset class="form-group">
+          <legend>Editar nodo</legend>
+          <label for="edit-name">Nombre</label>
+          <input type="text" id="edit-name" autocomplete="off">
+          <label for="edit-version">Versión</label>
+          <input type="text" id="edit-version" autocomplete="off">
+          <button id="btn-save" type="button" disabled>Guardar cambios</button>
+        </fieldset>
+
+        <fieldset class="form-group">
+          <legend>Agregar hijo</legend>
+          <label for="add-name">Nombre</label>
+          <input type="text" id="add-name" placeholder="Nuevo distro" autocomplete="off">
+          <label for="add-version">Versión</label>
+          <input type="text" id="add-version" placeholder="v1.0" autocomplete="off">
+          <button id="btn-add-child" type="button" disabled>Agregar hijo</button>
+        </fieldset>
+
+        <button id="btn-delete" type="button" class="btn-danger" disabled>Eliminar nodo</button>
+        <p id="crud-message" class="crud-message"></p>
+      </section>
+
+      <section class="card">
+        <h2>Portabilidad</h2>
+        <p class="form-hint">Lleva tus datos a otra PC sin depender de Java.</p>
+        <div class="btn-group">
+          <button id="btn-export" type="button">Exportar JSON</button>
+          <button id="btn-import" type="button">Importar JSON</button>
+          <input type="file" id="file-import" accept=".json,application/json" hidden>
+          <button id="btn-restore" type="button" class="btn-secondary">Restaurar original</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Nodo seleccionado</h2>
+        <dl class="stats-grid">
+          <dt>Nombre</dt>
+          <dd id="sel-name">—</dd>
+          <dt>Versión</dt>
+          <dd id="sel-version">—</dd>
+          <dt>Profundidad</dt>
+          <dd id="sel-depth">—</dd>
+          <dt>¿Es hoja?</dt>
+          <dd id="sel-leaf">—</dd>
+          <dt>Ruta desde raíz</dt>
+          <dd id="sel-path" class="path-text">—</dd>
+        </dl>
+      </section>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
